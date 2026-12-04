@@ -233,9 +233,9 @@ fun CatalogScreen(
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
                             Text("✕", fontWeight = FontWeight.Bold)
-                        
                         }
-                    
+                     }
+                  }  
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
