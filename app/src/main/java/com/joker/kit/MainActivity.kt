@@ -235,7 +235,7 @@ fun CatalogScreen(
                             Text("✕", fontWeight = FontWeight.Bold)
                         }
                      }
-                  }  
+                    
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
