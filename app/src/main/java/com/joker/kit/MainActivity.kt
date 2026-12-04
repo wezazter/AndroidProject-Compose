@@ -194,14 +194,20 @@ fun CatalogScreen(
     }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Кинозал: Афиша и YouTube", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                topBar = {
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Кинозал: Афиша и YouTube",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)
                 )
-            )
-        }
+            }
+                }
+                
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -375,17 +381,29 @@ fun MovieDetailAndPlayerScreen(
     val videoUri = customVideoUri ?: movie.freeVideoUrl?.let { Uri.parse(it) }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(movie.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
+                topBar = {
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+                ) {
                     IconButton(onClick = onBack) {
                         Text("←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                        
                     }
+                    Text(
+                        text = movie.title,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                 }
-            )
-        }
+            }
+                }
+                
     ) { paddingValues ->
         Column(
             modifier = Modifier
