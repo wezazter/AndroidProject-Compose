@@ -17,11 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Search
+
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -218,7 +214,8 @@ fun CatalogScreen(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Icon(Icons.Default.PlayArrow, contentDescription = null)
+                Text("▶")
+        
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Открыть видеофайл с телефона")
             }
@@ -230,11 +227,13 @@ fun CatalogScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
                 placeholder = { Text("Поиск фильмов, новинок, YouTube...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Поиск") },
-                trailingIcon = {
+                leadingIcon = { leadingIcon = { Text("🔍") },
+                    
+                trailingIcon = {}
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Очистить")
+                            Text("✕", fontWeight = FontWeight.Bold)
+                        
                         }
                     }
                 },
@@ -380,7 +379,8 @@ fun MovieDetailAndPlayerScreen(
                 title = { Text(movie.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Text("←", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        
                     }
                 }
             )
