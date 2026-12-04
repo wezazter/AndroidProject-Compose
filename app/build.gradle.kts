@@ -130,7 +130,12 @@ android {
     }
 }
 
-dependencies {
+dependencies  { 
+    implementation("io.coil-kt:coil-compose:2.6.0")
+    implementation("androidx.media3:media3-exoplayer:1.5.0")
+    implementation("androidx.media3:media3-ui:1.5.0")
+    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:12.1.1")
+
     // AndroidX Core 基础
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
