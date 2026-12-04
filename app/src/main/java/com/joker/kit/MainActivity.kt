@@ -227,15 +227,15 @@ fun CatalogScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
                 placeholder = { Text("Поиск фильмов, новинок, YouTube...") },
-                leadingIcon = { leadingIcon = { Text("🔍") },
+                leadingIcon = { Text("🔍") },
                     
-                trailingIcon = {}
+                trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
                             Text("✕", fontWeight = FontWeight.Bold)
                         
                         }
-                    }
+                    
                 },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
